@@ -139,12 +139,20 @@ class Game:
         self.screen.blit(score, (8, 4))
         self.screen.blit(lives, (200, 4))
 
+    def remove_txt_extension(self, filename):
+    #Remove a extensão .txt de um nome de arquivo, se existir.
+        if filename.lower().endswith(".txt"):
+            return filename[:-4]  # Remove os últimos 4 caracteres (.txt)
+        return filename
+
     def draw_menu(self):
         self.screen.fill(S.BLACK)
         title = self.font.render("Pac-Clone — Escolha a fase", True, S.YELLOW)
         self.screen.blit(title, (20, 20))
+
         for i, path in enumerate(self.level_paths):
             name = os.path.basename(path)
+            name = self.remove_txt_extension(name)  # Remove o .txt
             color = S.WHITE if i != self.selected else S.YELLOW
             surf = self.font.render(f"{i + 1}. {name}", True, color)
             self.screen.blit(surf, (40, 70 + i * 30))
